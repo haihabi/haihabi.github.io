@@ -72,7 +72,10 @@ jobs:
       - name: Setup Ruby 💎
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "3.3.5"
+          # Track the 3.3 series rather than one patch: the hosted runner only
+          # keeps the latest patch of each series, so pinning 3.3.5 broke the
+          # deploy when the image moved to ubuntu-26.04.
+          ruby-version: "3.3"
           bundler-cache: true
       - name: Setup Python 🐍
         uses: actions/setup-python@v5

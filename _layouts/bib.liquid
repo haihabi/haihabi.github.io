@@ -199,7 +199,7 @@
 
     <!-- Topics -->
     {% if entry.topic %}
-      {% assign entry_topics = entry.topic | split: " " %}
+      {% assign entry_topics = entry.topic | split: ' ' %}
       <div class="topics" data-topics="{{ entry.topic }}">
         {% for entry_topic in entry_topics %}
           <span class="topic-chip" data-topic="{{ entry_topic }}">

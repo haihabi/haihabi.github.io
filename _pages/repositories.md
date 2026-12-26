@@ -2,7 +2,7 @@
 layout: page
 permalink: /repositories/
 title: Repositories
-description: An overview of the major research repositories I have written to enable research reproducibility.  
+description: An overview of the major research repositories I have written to enable research reproducibility.
 nav: true
 nav_order: 4
 ---
