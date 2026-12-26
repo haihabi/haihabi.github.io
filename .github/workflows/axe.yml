@@ -29,7 +29,9 @@ jobs:
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "3.2.2"
+          # The series, not one patch: the hosted runner only keeps the latest
+          # patch of each, so an exact pin breaks whenever the image moves.
+          ruby-version: "3.2"
           bundler-cache: true
       - name: Update _config.yml ⚙️
         uses: fjogeleit/yaml-update-action@main
