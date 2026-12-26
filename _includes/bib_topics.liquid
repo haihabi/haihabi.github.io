@@ -1,0 +1,11 @@
+{% if site.data.topics %}
+  <div class="topic-filter" role="group" aria-label="Filter publications by topic">
+    <button type="button" class="topic-chip topic-toggle active" data-topic="all">All</button>
+    {% for topic in site.data.topics %}
+      <button type="button" class="topic-chip topic-toggle" data-topic="{{ topic[0] }}" aria-pressed="false">
+        {{ topic[1].name }}<span class="topic-count"></span>
+      </button>
+    {% endfor %}
+  </div>
+  <script src="{{ '/assets/js/bibsearch.js' | relative_url | bust_file_cache }}" type="module"></script>
+{% endif %}

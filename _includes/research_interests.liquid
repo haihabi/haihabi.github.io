@@ -1,0 +1,150 @@
+{%- comment -%}
+  Research Interests: four cards, each a line-art SVG animated entirely from CSS
+  (see the `.ri-*` block in _sass/_base.scss) and gated by assets/js/research-figures.js,
+  which starts a figure when it scrolls into view and stops them all on request.
+
+  Edit the wording here. Each <svg> is decorative, so it is aria-hidden and the
+  heading carries the meaning. Colours come from the theme variables, so dark
+  mode needs nothing extra: --global-theme-color is the live element,
+  --global-text-color-light / --global-divider-color the quiet scaffolding.
+{%- endcomment -%}
+
+<div class="research-interests">
+  <div class="ri-head">
+    <h2>Research Interests</h2>
+    <button type="button" class="ri-pause" aria-pressed="false" aria-label="Pause animations" title="Pause animations">
+      <svg class="ri-icon ri-icon-pause" width="10" height="10" viewBox="0 0 12 12" aria-hidden="true" fill="currentColor">
+        <path d="M2.5 1.5h2.6v9H2.5zM6.9 1.5h2.6v9H6.9z" />
+      </svg>
+      <svg class="ri-icon ri-icon-play" width="10" height="10" viewBox="0 0 12 12" aria-hidden="true" fill="currentColor">
+        <path d="M3 1.5l7 4.5-7 4.5z" />
+      </svg>
+    </button>
+  </div>
+
+  <div class="ri-grid">
+    <!-- Efficient AI: a dense network collapsing to a sparse, low-precision one -->
+    <div class="ri-card">
+      <div class="ri-fig">
+        <svg viewBox="0 0 160 100" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <g stroke="var(--global-text-color-light)" stroke-width="0.9">
+            <path class="ri-prune" style="--d: 0s" d="M22 24 L80 48" />
+            <path class="ri-prune" style="--d: 0.08s" d="M22 24 L80 74" />
+            <path class="ri-prune" style="--d: 0.16s" d="M22 48 L80 48" />
+            <path class="ri-prune" style="--d: 0.24s" d="M22 72 L80 22" />
+            <path class="ri-prune" style="--d: 0.32s" d="M22 72 L80 74" />
+            <path class="ri-prune" style="--d: 0.4s" d="M80 22 L138 60" />
+            <path class="ri-prune" style="--d: 0.48s" d="M80 48 L138 36" />
+            <path class="ri-prune" style="--d: 0.56s" d="M80 74 L138 36" />
+          </g>
+          <g stroke="var(--global-theme-color)" stroke-width="2">
+            <path class="ri-keep" style="--d: 0s" d="M22 24 L80 22" />
+            <path class="ri-keep" style="--d: 0.1s" d="M22 48 L80 22" />
+            <path class="ri-keep" style="--d: 0.2s" d="M22 48 L80 74" />
+            <path class="ri-keep" style="--d: 0.3s" d="M22 72 L80 48" />
+            <path class="ri-keep" style="--d: 0.4s" d="M80 22 L138 36" />
+            <path class="ri-keep" style="--d: 0.5s" d="M80 48 L138 60" />
+            <path class="ri-keep" style="--d: 0.6s" d="M80 74 L138 60" />
+          </g>
+          <g fill="var(--global-bg-color)" stroke="var(--global-text-color-light)" stroke-width="1.1">
+            <circle cx="22" cy="24" r="3.2" />
+            <circle cx="22" cy="48" r="3.2" />
+            <circle cx="22" cy="72" r="3.2" />
+            <circle cx="80" cy="22" r="3.2" />
+            <circle cx="80" cy="48" r="3.2" />
+            <circle cx="80" cy="74" r="3.2" />
+            <circle cx="138" cy="36" r="3.2" />
+            <circle cx="138" cy="60" r="3.2" />
+          </g>
+          <path d="M22 91.5 H138" stroke="var(--global-divider-color)" stroke-width="3.4" />
+          <rect class="ri-bits" x="22" y="89.8" width="116" height="3.4" rx="1.7" fill="var(--global-theme-color)" />
+        </svg>
+      </div>
+      <h3 class="ri-title">Efficient AI</h3>
+      <p class="ri-desc">Quantization, pruning and low-rank methods that enable efficient inference.</p>
+    </div>
+
+    <!-- Estimation Theory: a sine wave reaching a uniform linear array, re-quantized -->
+    <div class="ri-card">
+      <div class="ri-fig">
+        <svg viewBox="0 0 160 100" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 18V82" stroke="var(--global-divider-color)" stroke-width="1.2" />
+          <path d="M18 50 L20 44.3 L22 38.9 L24 34 L26 29.9 L28 26.8 L30 24.8 L32 24 L34 24.5 L36 26.2 L38 29.1 L40 32.9 L42 37.6 L44 42.9 L46 48.6 L48 54.3 L50 59.8 L52 64.8 L54 69.1 L56 72.5 L58 74.8 L60 75.9 L62 75.8 L64 74.3 L66 71.8 L68 68.1 L70 63.6 L72 58.4 L74 52.9 L76 47.1 L78 41.6 L80 36.4 L82 31.9 L84 28.2 L86 25.7 L88 24.2 L90 24.1 L92 25.2 L94 27.5 L96 30.9 L98 35.2 L100 40.2 L102 45.7 L104 51.4 L106 57.1 L108 62.4 L110 67.1 L112 70.9 L114 73.8 L116 75.5 L118 76 L120 75.2 L122 73.2 L124 70.1 L126 66 L128 61.1 L130 55.7 L132 50" stroke="var(--global-text-color-light)" stroke-width="1" opacity="0.5" />
+          <!-- coarse, 4 levels -->
+          <g class="ri-qstep" style="--d: 0s">
+            <path d="M9 24H15 M9 41.3H15 M9 58.7H15 M9 76H15" stroke="var(--global-text-color-light)" stroke-width="1" opacity="0.65" />
+            <path d="M18 41.3 H24 V24 H30 H36 H42 V41.3 H48 V58.7 H54 V76 H60 H66 V58.7 H72 H78 V41.3 H84 V24 H90 H96 V41.3 H102 V58.7 H108 V76 H114 H120 H126 V58.7 H132" stroke="var(--global-theme-color)" stroke-width="2" />
+          </g>
+          <!-- medium, 8 levels -->
+          <g class="ri-qstep" style="--d: -4s" opacity="0">
+            <path d="M9 24H15 M9 31.4H15 M9 38.9H15 M9 46.3H15 M9 53.7H15 M9 61.1H15 M9 68.6H15 M9 76H15" stroke="var(--global-text-color-light)" stroke-width="1" opacity="0.65" />
+            <path d="M18 38.9 H24 V31.4 H30 V24 H36 V31.4 H42 V46.3 H48 V61.1 H54 V76 H60 H66 V68.6 H72 V53.7 H78 V31.4 H84 V24 H90 H96 V38.9 H102 V53.7 H108 V68.6 H114 V76 H120 V68.6 H126 V61.1 H132" stroke="var(--global-theme-color)" stroke-width="2" />
+          </g>
+          <!-- fine, 16 levels -->
+          <g class="ri-qstep" style="--d: -2s" opacity="0">
+            <path d="M9 24H15 M9 27.5H15 M9 30.9H15 M9 34.4H15 M9 37.9H15 M9 41.3H15 M9 44.8H15 M9 48.3H15 M9 51.7H15 M9 55.2H15 M9 58.7H15 M9 62.1H15 M9 65.6H15 M9 69.1H15 M9 72.5H15 M9 76H15" stroke="var(--global-text-color-light)" stroke-width="1" opacity="0.65" />
+            <path d="M18 41.3 H24 V27.5 H30 V24 H36 V30.9 H42 V44.8 H48 V62.1 H54 V72.5 H60 V76 H66 V65.6 H72 V51.7 H78 V34.4 H84 V24 H90 V27.5 H96 V37.9 H102 V55.2 H108 V69.1 H114 V76 H120 V72.5 H126 V58.7 H132" stroke="var(--global-theme-color)" stroke-width="2" />
+          </g>
+          <!-- uniform linear array -->
+          <path d="M140 12V88" stroke="var(--global-divider-color)" stroke-width="1.2" />
+          <g stroke="var(--global-text-color-light)" stroke-width="1.1">
+            <path d="M133 17H137" />
+            <path d="M133 30H137" />
+            <path d="M133 43H137" />
+            <path d="M133 56H137" />
+            <path d="M133 69H137" />
+            <path d="M133 82H137" />
+          </g>
+          <g fill="var(--global-theme-color)">
+            <circle class="ri-ula" style="--d: 0.00s" cx="140" cy="17" r="2.6" />
+            <circle class="ri-ula" style="--d: 0.12s" cx="140" cy="30" r="2.6" />
+            <circle class="ri-ula" style="--d: 0.24s" cx="140" cy="43" r="2.6" />
+            <circle class="ri-ula" style="--d: 0.36s" cx="140" cy="56" r="2.6" />
+            <circle class="ri-ula" style="--d: 0.48s" cx="140" cy="69" r="2.6" />
+            <circle class="ri-ula" style="--d: 0.60s" cx="140" cy="82" r="2.6" />
+          </g>
+        </svg>
+      </div>
+      <h3 class="ri-title">Estimation Theory</h3>
+      <p class="ri-desc">Performance bounds and estimators learned from data when the measurement model is unknown.</p>
+    </div>
+
+    <!-- Environmental Monitoring: rain crossing a commercial microwave link -->
+    <div class="ri-card">
+      <div class="ri-fig">
+        <svg viewBox="0 0 160 100" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 88 H148" stroke="var(--global-divider-color)" stroke-width="1.2" />
+          <g stroke="var(--global-text-color-light)" stroke-width="1.2">
+            <path d="M26 88 L32 52 L38 88 M28.6 73 H35.4 M27.3 80.5 H36.7" />
+            <path d="M116 88 L122 52 L128 88 M118.6 73 H125.4 M117.3 80.5 H126.7" />
+          </g>
+          <g class="ri-att">
+            <path d="M32 52 H122" stroke="var(--global-theme-color)" stroke-width="1.8" />
+            <path class="ri-pulse" d="M32 52 H122" stroke="var(--global-theme-color)" stroke-width="2.6" stroke-dasharray="3 11" />
+          </g>
+          <g fill="var(--global-theme-color)">
+            <circle cx="32" cy="50" r="2.4" />
+            <circle cx="122" cy="50" r="2.4" />
+          </g>
+          <g class="ri-rain" stroke="var(--global-text-color-light)" stroke-width="1.3">
+            <path d="M0 12 l-3 7" />
+            <path d="M10 18 l-3 7" />
+            <path d="M20 11 l-3 7" />
+            <path d="M30 20 l-3 7" />
+            <path d="M6 27 l-3 7" />
+            <path d="M16 32 l-3 7" />
+            <path d="M26 29 l-3 7" />
+            <path d="M34 37 l-3 7" />
+            <path d="M12 39 l-3 7" />
+            <path d="M24 42 l-3 7" />
+          </g>
+        </svg>
+      </div>
+      <h3 class="ri-title">Environmental Monitoring</h3>
+      <p class="ri-desc">Rain sensing from commercial microwave links and other opportunistic sensor networks.</p>
+    </div>
+
+  </div>
+
+  <script src="{{ '/assets/js/research-figures.js' | relative_url | bust_file_cache }}" type="module"></script>
+</div>

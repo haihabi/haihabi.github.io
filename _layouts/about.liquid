@@ -56,12 +56,24 @@ layout: default
       {% include latest_posts.liquid %}
     {% endif %}
 
-    <!-- Selected papers -->
+    <!-- Research Interests -->
+    {% if page.research_interests %}
+      {% include research_interests.liquid %}
+    {% endif %}
+
+    <!-- Publications, filterable by topic -->
     {% if page.selected_papers %}
       <h2>
-        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">Selected Publications</a>
+        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">Publications</a>
       </h2>
-      {% include selected_papers.liquid %}
+      {% include bib_topics.liquid %}
+      {% include all_papers.liquid %}
+    {% endif %}
+
+    <!-- Honors & Awards -->
+    {% if site.data.honors and site.data.honors.size > 0 %}
+      <h2>Honors &amp; Awards</h2>
+      {% include honors.liquid %}
     {% endif %}
 
     <!-- Social -->

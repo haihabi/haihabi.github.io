@@ -55,6 +55,21 @@
       {% assign author_array_limit = author_array_size %}
       {% if site.max_author_limit and author_array_size > site.max_author_limit %}
         {% assign author_array_limit = site.max_author_limit %}
+        {%- comment -%}
+          Never let the truncation hide the site owner: if he sits past the limit,
+          extend the visible list far enough to reach him.
+        {%- endcomment -%}
+        {% assign self_index = 0 %}
+        {%- for scan_author in entry.author_array -%}
+          {%- assign scan_last_name = scan_author.last | regex_replace: '[*∗†‡§¶‖&^]', '' -%}
+          {% if site.scholar.last_name contains scan_last_name and site.scholar.first_name contains scan_author.first %}
+            {% assign self_index = forloop.index %}
+            {% break %}
+          {% endif %}
+        {%- endfor -%}
+        {% if self_index > author_array_limit %}
+          {% assign author_array_limit = self_index %}
+        {% endif %}
       {% endif %}
 
       {%- for author in entry.author_array limit: author_array_limit -%}
@@ -182,6 +197,18 @@
       {{ entry.note | strip }}
     </div>
 
+    <!-- Topics -->
+    {% if entry.topic %}
+      {% assign entry_topics = entry.topic | split: " " %}
+      <div class="topics" data-topics="{{ entry.topic }}">
+        {% for entry_topic in entry_topics %}
+          <span class="topic-chip" data-topic="{{ entry_topic }}">
+            {{- site.data.topics[entry_topic].name | default: entry_topic -}}
+          </span>
+        {% endfor %}
+      </div>
+    {% endif %}
+
     <!-- Links/Buttons -->
     <div class="links">
       {% if entry.award %}
@@ -196,7 +223,7 @@
         <a href="https://doi.org/{{ entry.doi }}" class="btn btn-sm z-depth-0" role="button">DOI</a>
       {% endif %}
       {% if entry.arxiv %}
-        <a href="http://arxiv.org/abs/{{ entry.arxiv }}" class="btn btn-sm z-depth-0" role="button">arXiv</a>
+        <a href="https://arxiv.org/abs/{{ entry.arxiv }}" class="btn btn-sm z-depth-0" role="button">Preprint</a>
       {% endif %}
       {% if entry.bibtex_show %}
         <a class="bibtex btn btn-sm z-depth-0" role="button">Bib</a>

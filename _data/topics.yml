@@ -1,0 +1,20 @@
+# Research topics used to filter the publication list.
+# The key is the slug stored in each entry's `topic={...}` field in
+# _bibliography/papers.bib (space separated, an entry may carry several).
+# Rendered by _includes/bib_topics.liquid and _layouts/bib.liquid.
+# Selecting several chips narrows the list: an entry must carry *all* of them.
+
+efficient-dl:
+  name: Efficient AI
+bounds:
+  name: Estimation Theory
+remote-sensing:
+  name: Environmental Monitoring
+vision:
+  name: Computer Vision
+speech-audio:
+  name: Speech & Audio
+nlp:
+  name: NLP
+other:
+  name: Other

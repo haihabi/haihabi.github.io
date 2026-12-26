@@ -10,8 +10,9 @@ profile:
   image_circular: false # crops the image to make it circular
   more_info: 
 
+research_interests: true # animated "Research Interests" cards above the publication list
 selected_papers: true # includes a list of papers marked as "selected={true}"
-social: true # includes social icons at the bottom of the page
+social: false # the fixed footer bar carries the contact icons on every page instead
 
 announcements:
   enabled: false # includes a list of news items

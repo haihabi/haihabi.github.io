@@ -1,0 +1,26 @@
+<div class="honors">
+  <div class="table-responsive">
+    <table class="table table-sm table-borderless">
+      {% for entry in site.data.honors %}
+        <tr>
+          <th scope="row" style="width: 12%">{{ entry.year }}</th>
+          <td>
+            {% for item in entry.items %}
+              <div class="honor">
+                {{ item.title }}
+                {%- if item.papers %}
+                  <div class="honor-papers">
+                    {%- for paper in item.papers -%}
+                      {%- unless forloop.first %} · {% endunless -%}
+                      <a href="{{ '/publications/' | relative_url }}#{{ paper.key }}">{{ paper.title }}</a>
+                    {%- endfor -%}
+                  </div>
+                {%- endif %}
+              </div>
+            {% endfor %}
+          </td>
+        </tr>
+      {% endfor %}
+    </table>
+  </div>
+</div>

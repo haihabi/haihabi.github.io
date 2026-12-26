@@ -1,0 +1,49 @@
+# Honors & Awards shown on the home page, below the publication list.
+# Rendered by _includes/honors.liquid; the section in _layouts/about.liquid is
+# skipped entirely while this file is empty, so nothing blank is ever shipped.
+#
+# Newest first. `papers` is optional: when present, each paper is shown in small
+# type under the honor and links to that entry on the publications page. `key`
+# must match a cite key in _bibliography/papers.bib and `title` its title.
+
+- year: 2026
+  items:
+    - title: Weinstein Prize for a scientific publication in the field of signal processing
+      papers:
+        - key: habi2025learned
+          title: Learned Bayesian Cramér–Rao Bound for Unknown Measurement Models Using Score Neural Networks
+    - title: IEEE Signal Processing Society travel grant to attend ICASSP 2026
+      papers:
+        - key: habi2026does
+          title: How Does Cramer-Rao Bound Analysis Benefit Opportunistic Rain Field Reconstruction
+        - key: habi2026physics
+          title: Physics-Encoded Learned Maximum Likelihood Estimation for Unknown Measurement Distribution
+
+- year: 2024
+  items:
+    - title: Weinstein Prize for a scientific publication in the field of signal processing
+      papers:
+        - key: habi2023learned
+          title: Learned Generative Misspecified Lower Bound
+
+- year: 2023
+  items:
+    - title: Weinstein Prize for a scientific publication in the field of signal processing
+      papers:
+        - key: habi2023learning
+          title: "Learning to Bound: A Generative Cramér-Rao Bound"
+    - title: Student Best Paper Award finalist, CAMSAP 2023
+      papers:
+        - key: habi2023cramer
+          title: On the Cramér-Rao Bound Under a Linear Transformation of the Parameter
+
+- year: 2022
+  items:
+    - title: Outstanding Article Award, Frontiers in Signal Processing
+      papers:
+        - key: messer2022rain
+          title: Rain Field Retrieval by Ground-Level Sensors of Various Types
+
+- year: 2013
+  items:
+    - title: The Dean's Medal for Excellence

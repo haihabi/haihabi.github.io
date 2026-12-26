@@ -24,6 +24,8 @@
         <!-- Social Icons -->
         <div class="navbar-brand social">{% include social.liquid %}</div>
       {% endif %}
+      <!-- Noisy sine wave; its precision drops to 1 bit as the page scrolls -->
+      <canvas class="navbar-wave" aria-hidden="true"></canvas>
       <!-- Navbar Toggle -->
       <button
         class="navbar-toggler collapsed ml-auto"

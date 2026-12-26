@@ -250,6 +250,29 @@ ul.task-list input[type="checkbox"] {
   opacity: 0.95;
 }
 
+// The noisy sine wave takes every pixel of the navbar that the text does not:
+// the whole bar on the about page, where there is no brand, and the gap between
+// the name and the links everywhere else. It never runs under either of them.
+.navbar-wave {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 32px;
+  // Bootstrap already puts 1rem to the right of the brand, so a small left
+  // margin evens the two gaps up; with no brand, on the about page, this also
+  // lines the wave up with the left edge of the text column below it.
+  margin: 0 1.25rem 0 0.25rem;
+}
+
+// The links sit inside the collapse and are pushed right by `ml-auto`. Letting
+// the collapse grow as well would split the spare width with the wave, so it is
+// held to its natural size and the wave takes all the slack. Only once the
+// navbar has expanded -- while collapsed the full-width basis must stand.
+@media (min-width: 576px) {
+  .navbar-expand-sm > .container > .navbar-collapse {
+    flex-grow: 0;
+  }
+}
+
 .navbar .dropdown-menu {
   background-color: var(--global-bg-color);
   border: 1px solid var(--global-divider-color);
@@ -481,6 +504,32 @@ footer.fixed-bottom {
     padding-top: 9px;
     padding-bottom: 8px;
     text-align: center;
+  }
+
+  // Contact row above the copyright, so email and the profile links are reachable
+  // from every page without scrolling to the bottom of the publication list.
+  // The links inherit their colour and hover from the `a` rule below.
+  .footer-socials {
+    // The bar's own font-size is 0.75rem, which would leave ~12px icons. Size the
+    // row on its own so the glyphs stay legible against the copyright line.
+    font-size: 1.15rem;
+    line-height: 1;
+    margin-bottom: 2px;
+
+    a {
+      // Vertical padding is for the touch target, not for looks: the glyphs are
+      // only ~18px tall, which is a small thing to hit on a phone.
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+    }
+
+    // Defensive: social.liquid's custom-social branch emits an img or svg rather
+    // than an icon font. None of the entries in _data/socials.yml uses it today.
+    img,
+    svg {
+      width: 1em;
+      height: 1em;
+    }
   }
 
   a {
@@ -772,6 +821,7 @@ footer.sticky-bottom {
         > em {
           border-bottom: 1px solid;
           font-style: normal;
+          font-weight: bold;
         }
 
         > span.more-authors {
@@ -1131,6 +1181,121 @@ nav[data-toggle="toc"] {
   display: none !important;
 }
 
+// Topic filtering for publications.
+// Class names are static literals so purgecss (which scans _site/**/*.{html,js})
+// keeps them; the topic slug lives in a data-topic attribute, never in a class.
+/* Honors & Awards, home page. The paper an honor was given for is secondary
+   information, so it is set small and quiet underneath, and only rendered at
+   all when the honor actually names one. */
+.honors {
+  .honor + .honor {
+    margin-top: 0.6rem;
+  }
+
+  .honor-papers {
+    font-size: 0.8rem;
+    line-height: 1.4;
+    color: var(--global-text-color-light);
+
+    a {
+      color: inherit;
+      border-bottom: 1px dashed var(--global-divider-color);
+
+      &:hover {
+        color: var(--global-theme-color);
+        border-bottom-color: var(--global-theme-color);
+        text-decoration: none;
+      }
+    }
+  }
+}
+
+/* The home page lists every publication, so it gets its own scroll box.
+   The chip row is a sibling, outside the box, so filtering still works while
+   scrolled. /publications/ is the full-length page and keeps flowing. */
+.publications-scroll {
+  max-height: 70vh;
+  min-height: 20rem;
+  overflow-y: auto;
+  /* Setting one axis makes the other compute to `auto`, and Bootstrap's
+     negative row margins then raise a stray horizontal scrollbar. */
+  overflow-x: hidden;
+  padding-right: 0.75rem;
+  border-top: 1px solid var(--global-divider-color);
+  border-bottom: 1px solid var(--global-divider-color);
+}
+
+.topic-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.topic-chip {
+  display: inline-block;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  padding: 0.2rem 0.7rem;
+  border-radius: 1rem;
+  border: 1px solid var(--global-divider-color);
+  background-color: transparent;
+  color: var(--global-text-color-light);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    color 0.15s ease-in-out,
+    border-color 0.15s ease-in-out,
+    background-color 0.15s ease-in-out;
+
+  &:hover {
+    color: var(--global-theme-color);
+    border-color: var(--global-theme-color);
+  }
+
+  &.active {
+    color: var(--global-bg-color);
+    background-color: var(--global-theme-color);
+    border-color: var(--global-theme-color);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--global-theme-color);
+    outline-offset: 2px;
+  }
+
+  /* Topics are ANDed, so a chip that would empty the list is dead rather than
+     silently returning nothing. Set from bibsearch.js. */
+  &.topic-chip--empty {
+    opacity: 0.35;
+    cursor: default;
+
+    &:hover {
+      color: var(--global-text-color-light);
+      border-color: var(--global-divider-color);
+    }
+  }
+}
+
+.topic-count {
+  opacity: 0.7;
+  font-variant-numeric: tabular-nums;
+
+  &:not(:empty) {
+    margin-left: 0.35rem;
+  }
+}
+
+// Chips rendered inside a bibliography entry
+.publications .topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.4rem;
+  margin-bottom: 0.1rem;
+}
+
 .medium-zoom-overlay,
 .medium-zoom-image--opened {
   z-index: 999;
@@ -1341,4 +1506,321 @@ ninja-keys::part(ninja-input-wrapper) {
 ::highlight(search) {
   background-color: var(--global-theme-color);
   color: var(--global-text-color);
+}
+
+/* Research Interests ---------------------------------------------------------
+   Four line-art figures above the publication list. The markup lives in
+   _includes/research_interests.liquid; assets/js/research-figures.js only adds
+   two classes -- `is-in` when a figure scrolls into view, `is-paused` when the
+   visitor asks for stillness. Everything that moves is a CSS keyframe, so the
+   section costs no library and follows the theme variables into dark mode. */
+
+.research-interests {
+  margin-bottom: 2rem;
+}
+
+.ri-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+
+  h2 {
+    margin-bottom: 0;
+  }
+}
+
+.ri-pause {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 50%;
+  background-color: transparent;
+  color: var(--global-text-color-light);
+  cursor: pointer;
+  transition:
+    color 0.15s ease-in-out,
+    border-color 0.15s ease-in-out;
+
+  &:hover {
+    color: var(--global-theme-color);
+    border-color: var(--global-theme-color);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--global-theme-color);
+    outline-offset: 2px;
+  }
+
+  .ri-icon-play {
+    display: none;
+  }
+}
+
+.research-interests.is-paused .ri-pause {
+  .ri-icon-pause {
+    display: none;
+  }
+
+  .ri-icon-play {
+    display: block;
+  }
+}
+
+.ri-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem 1.25rem;
+  margin-top: 1.1rem;
+}
+
+@media (max-width: 768px) {
+  .ri-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .ri-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ri-card {
+  border-top: 1px solid var(--global-divider-color);
+  padding-top: 0.75rem;
+}
+
+.ri-fig {
+  position: relative;
+  /* Four across the drawing is ~210px wide; left uncapped it would balloon to
+     the full card once the grid drops to two or one column. */
+  max-width: 260px;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+.ri-title {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 0.7rem 0 0.25rem;
+}
+
+.ri-desc {
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--global-text-color-light);
+  margin-bottom: 0;
+}
+
+/* The gate. Every animated element idles until its figure is on screen, and
+   `is-paused` drops the animation outright instead of freezing a half-drawn
+   frame: each element's own declarations are composed to be the still picture,
+   which is also what a reduced-motion visitor sees. Delays come from an inline
+   `--d` on the element, so the longhand `animation-name` rules below must not
+   be written as the `animation` shorthand, which would reset the delay. */
+.ri-fig * {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation-delay: var(--d, 0s);
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+  animation-play-state: paused;
+}
+
+.ri-fig.is-in * {
+  animation-play-state: running;
+}
+
+.research-interests.is-paused .ri-fig * {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ri-fig * {
+    animation: none !important;
+  }
+}
+
+/* 1. Efficient AI: a dense network collapsing to a sparse, low-precision one. */
+.ri-prune {
+  opacity: 0.75;
+  animation-name: ri-prune;
+  animation-duration: 6s;
+}
+
+@keyframes ri-prune {
+  0%,
+  14% {
+    opacity: 0.75;
+  }
+  44%,
+  72% {
+    opacity: 0;
+  }
+  96%,
+  100% {
+    opacity: 0.75;
+  }
+}
+
+.ri-keep {
+  animation-name: ri-keep;
+  animation-duration: 6s;
+}
+
+@keyframes ri-keep {
+  0%,
+  14% {
+    stroke-width: 0.9;
+    opacity: 0.5;
+  }
+  44%,
+  72% {
+    stroke-width: 2.4;
+    opacity: 1;
+  }
+  96%,
+  100% {
+    stroke-width: 0.9;
+    opacity: 0.5;
+  }
+}
+
+.ri-fig .ri-bits {
+  transform-origin: 0% 50%;
+  animation-name: ri-bits;
+  animation-duration: 6s;
+}
+
+@keyframes ri-bits {
+  0%,
+  14% {
+    transform: scaleX(1);
+  }
+  44%,
+  72% {
+    transform: scaleX(0.34);
+  }
+  96%,
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+/* 2. Estimation Theory: a sine wave reaching a uniform linear array, shown at
+   three quantization resolutions. The three level sets share one keyframe and
+   are phase-shifted by a negative `--d` in the markup, so exactly one is on
+   screen at a time and the wave visibly re-quantizes coarse -> medium -> fine.
+   Only the coarse group has no `opacity="0"` attribute, so the paused and the
+   reduced-motion state show one clean staircase instead of three stacked. */
+.ri-qstep {
+  animation-name: ri-qstep;
+  animation-duration: 6s;
+}
+
+@keyframes ri-qstep {
+  0%,
+  28% {
+    opacity: 1;
+  }
+  /* Hidden by 33.3%, a third of the cycle, so that at the loop seam the group
+     fading out has already reached zero before the next one is fully on --
+     otherwise two staircases are legible at once for a moment. */
+  33.3%,
+  94.7% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* The array elements light up in turn, so the wavefront reads as arriving. */
+.ri-ula {
+  animation-name: ri-ula;
+  animation-duration: 6s;
+}
+
+@keyframes ri-ula {
+  0%,
+  30% {
+    opacity: 0.3;
+  }
+  52%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.3;
+  }
+}
+
+/* 3. Environmental Monitoring: rain crossing a commercial microwave link. */
+.ri-rain {
+  transform: translateX(42px);
+  animation-name: ri-rain;
+  animation-duration: 7s;
+  animation-timing-function: linear;
+}
+
+@keyframes ri-rain {
+  0% {
+    transform: translateX(-46px);
+    opacity: 0;
+  }
+  12%,
+  82% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(118px);
+    opacity: 0;
+  }
+}
+
+.ri-att {
+  animation-name: ri-att;
+  animation-duration: 7s;
+}
+
+/* The whole link -- carrier line and the pulses running along it -- dims
+   together as the rain cell crosses, which is the attenuation the rain rate is
+   estimated from. Timed to 65%, where the drifting cell is over mid-span. */
+@keyframes ri-att {
+  0%,
+  42% {
+    opacity: 1;
+  }
+  65% {
+    opacity: 0.25;
+  }
+  88%,
+  100% {
+    opacity: 1;
+  }
+}
+
+.ri-pulse {
+  animation-name: ri-pulse;
+  animation-duration: 2.4s;
+  animation-timing-function: linear;
+}
+
+@keyframes ri-pulse {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -56;
+  }
 }

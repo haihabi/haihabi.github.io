@@ -3,7 +3,9 @@
  ******************************************************************************/
 
 body {
-  padding-bottom: 70px;
+  // Clearance for the fixed footer, which now carries a row of contact icons
+  // above the copyright line.
+  padding-bottom: 90px;
   color: var(--global-text-color);
   background-color: var(--global-bg-color);
 
@@ -25,6 +27,15 @@ body.fixed-top-nav {
 body.sticky-bottom-footer {
   // Remove padding below footer.
   padding-bottom: 0;
+}
+
+// On narrow screens the footer's credit text wraps to several lines, so the bar
+// is much taller there. `:not()` keeps the rule above winning for a footer that
+// is not fixed, which source order alone would not do from inside a media query.
+@media (max-width: 576px) {
+  body:not(.sticky-bottom-footer) {
+    padding-bottom: 120px;
+  }
 }
 
 .container {
